@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluoroSafe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN / SIGN UP -->
+<div id="authView" class="auth">
+  <div class="authCard">
+    <h1>💧 FluoroSafe</h1>
+    <p class="sub">Test your water. Protect your health.</p>
+    <input id="email" type="email" placeholder="Email" autocomplete="email">
+    <input id="password" type="password" placeholder="Password (min 6 characters)" autocomplete="current-password">
+    <button id="authBtn" onclick="submitAuth()">Login</button>
+    <p class="switch"><span id="authText">New here?</span>
+      <a href="#" onclick="toggleAuth(event)" id="authToggle">Create account</a></p>
+    <p id="authMsg" class="err"></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appView" hidden>
+  <div class="sidebar">
+    <h2>💧 FluoroSafe</h2>
+    <button data-page="home" onclick="page('home')">Test Water</button>
+    <button data-page="result" onclick="page('result')">Result</button>
+    <button data-page="history" onclick="page('history')">History</button>
+    <div class="spacer"></div>
+    <small id="userEmail"></small>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="main">
+
+    <!-- HOME: INPUT -->
+    <section id="home" class="box active">
+      <h1>Test Your Water</h1>
+      <p class="sub">Enter your water details to check the fluoride risk.</p>
+      <label>Location</label>
+      <input id="location" placeholder="e.g. Vijayawada">
+      <label>pH value (0–14)</label>
+      <input id="ph" type="number" step="0.1" min="0" max="14" placeholder="e.g. 7.2">
+      <label>Fluoride level (mg/L)</label>
+      <input id="fluoride" type="number" step="0.01" min="0" placeholder="e.g. 1.2">
+      <p id="formMsg" class="err"></p>
+      <button onclick="checkWater()">Analyze Water →</button>
+    </section>
+
+    <!-- RESULT -->
+    <section id="result" class="box">
+      <h2>Water Quality Result</h2>
+      <p id="noResult" class="sub">No result yet. Run a test first.</p>
+      <div id="resultBody" hidden>
+        <div id="banner" class="banner"></div>
+        <div class="cards">
+          <div class="card"><h3>📍 Location</h3><h2 id="rLoc">--</h2></div>
+          <div class="card"><h3>🧪 Fluoride</h3><h2 id="rF">--</h2><p>mg/L</p></div>
+          <div class="card"><h3>💧 pH</h3><h2 id="rPh">--</h2><p id="rPhNote"></p></div>
+          <div class="card"><h3>⚠ Risk Level</h3><h2 id="rRisk">--</h2></div>
+        </div>
+
+        <div class="scale">
+          <div class="bar"><div id="marker"></div></div>
+          <div class="labels"><span>Low</span><span>Safe</span><span>Medium</span><span>High</span><span>Severe</span></div>
+        </div>
+
+        <p id="rMsg" class="message"></p>
+
+        <div class="bottom">
+          <div class="smallbox"><h2>Possible Health Effects</h2><ul id="rDiseases"></ul></div>
+          <div class="smallbox"><h2>Precautions</h2><ul id="rPrecautions"></ul></div>
+        </div>
+        <p id="saveMsg" class="sub"></p>
+        <button onclick="page('home')">Test Another Water</button>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="box">
+      <h2>Past Tests</h2>
+      <p id="histMsg" class="sub"></p>
+      <div class="tableWrap">
+        <table id="histTable" hidden>
+          <thead><tr><th>Date</th><th>Location</th><th>pH</th><th>Fluoride</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
